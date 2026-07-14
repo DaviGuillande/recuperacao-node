@@ -35,6 +35,20 @@ class LivrosModel {
 
     return this.buscarLivroPeloId(id);
   }
+  async PostLivros(dados){
+        const{titulo,autor,genero,editora,ano_publicacao,numero_paginas} = dados
+        const db = await conectarDb()
+        const novoLivro = await db.run(
+            "insert into livros(titulo,autor,genero,editora,ano_publicacao,numero_paginas) values(?,?,?,?,?,?) returning *",[titulo,autor,genero,editora,ano_publicacao,numero_paginas]
+        )
+        return novoLivro
+    }
+    async deleteLivro(id){
+      const db = await conectarDb()
+      const deleteLivro = await db.run(
+        "delete from livros where id =?",[id]
+      )
+    }
 }
 
 module.exports = {

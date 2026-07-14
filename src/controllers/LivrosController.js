@@ -27,6 +27,19 @@ class LivrosController {
       livroAtualizado: livro,
     });
   }
+  async Postlivro(req,res){
+    const Postlivro = await new LivrosModel().PostLivros(req.body)
+    return res.status(200).json({
+      mensagem:"vc adicionou um livro"
+    })
+  }
+  async deleteLivro(req,res){
+    const deletelivros = await new LivrosModel().deleteLivro(req.params,req.body)
+    return res.status(200).json({
+      mensagem:"vc deletou um livro",
+      livro: deletelivros
+    })
+  }
 }
 
 module.exports = {
